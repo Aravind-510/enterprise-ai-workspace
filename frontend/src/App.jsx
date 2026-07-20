@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import SharedConversation from "./pages/chat/SharedConversation";
 
 // Authentication Pages
 import Login from "./pages/Login";
@@ -10,12 +11,15 @@ import NotFound from "./pages/NotFound";
 
 // Dashboard Pages
 import Dashboard from "./pages/Dashboard";
-import AIChat from "./pages/AIChat";
+import ChatPage from "./pages/chat/ChatPage";
 import KnowledgeBase from "./pages/KnowledgeBase";
 import Agents from "./pages/Agents";
 import Workflows from "./pages/Workflows";
 import Analytics from "./pages/Analytics";
 import Settings from "./pages/Settings";
+import AIChat from "./pages/AIChat";
+import UsageDashboard from "./pages/chat/usage/UsageDashboard";
+
 
 // Layout
 import DashboardLayout from "./layouts/DashboardLayout";
@@ -63,19 +67,30 @@ function App() {
                     }
                 >
 
+                    {/* Dashboard Home */}
+
                     <Route
                         index
                         element={<Dashboard />}
                     />
 
+                    {/* Enterprise AI Chat */}
+
                     <Route
                         path="chat"
-                        element={<AIChat />}
+                        element={<ChatPage />}
                     />
+
+                    {/* Other Modules */}
 
                     <Route
                         path="kb"
                         element={<KnowledgeBase />}
+                    />
+
+                    <Route
+                        path="usage"
+                        element={<UsageDashboard />}
                     />
 
                     <Route
@@ -106,6 +121,10 @@ function App() {
                     path="*"
                     element={<NotFound />}
                 />
+                <Route
+                    path="/shared-conversation/:conversationId"
+                    element={<SharedConversation />}
+                />  
 
             </Routes>
 
