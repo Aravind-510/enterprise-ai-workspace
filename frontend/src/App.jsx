@@ -12,14 +12,14 @@ import NotFound from "./pages/NotFound";
 // Dashboard Pages
 import Dashboard from "./pages/Dashboard";
 import ChatPage from "./pages/chat/ChatPage";
-import KnowledgeBase from "./pages/KnowledgeBase";
+import DocumentsPage from "./pages/knowledge/DocumentsPage";
 import Agents from "./pages/Agents";
 import Workflows from "./pages/Workflows";
 import Analytics from "./pages/Analytics";
 import Settings from "./pages/Settings";
-import AIChat from "./pages/AIChat";
 import UsageDashboard from "./pages/chat/usage/UsageDashboard";
-
+import TestRAG from "./pages/knowledge/TestRAG";
+import AnalyticsDashboard from "./pages/knowledge/AnalyticsDashboard";
 
 // Layout
 import DashboardLayout from "./layouts/DashboardLayout";
@@ -30,33 +30,27 @@ import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
     return (
         <BrowserRouter>
-
             <Routes>
 
-                {/* Authentication Routes */}
+                {/* Authentication */}
 
                 <Route path="/" element={<Login />} />
-
                 <Route path="/login" element={<Login />} />
-
                 <Route path="/register" element={<Register />} />
-
                 <Route
                     path="/forgot-password"
                     element={<ForgotPassword />}
                 />
-
                 <Route
                     path="/reset-password"
                     element={<ResetPassword />}
                 />
-
                 <Route
                     path="/unauthorized"
                     element={<Unauthorized />}
                 />
 
-                {/* Dashboard Layout */}
+                {/* Dashboard */}
 
                 <Route
                     path="/dashboard"
@@ -67,25 +61,21 @@ function App() {
                     }
                 >
 
-                    {/* Dashboard Home */}
-
                     <Route
                         index
                         element={<Dashboard />}
                     />
-
-                    {/* Enterprise AI Chat */}
 
                     <Route
                         path="chat"
                         element={<ChatPage />}
                     />
 
-                    {/* Other Modules */}
+                    {/* Sprint 3 Knowledge Base */}
 
                     <Route
-                        path="kb"
-                        element={<KnowledgeBase />}
+                        path="documents"
+                        element={<DocumentsPage />}
                     />
 
                     <Route
@@ -115,19 +105,29 @@ function App() {
 
                 </Route>
 
+                {/* Shared Conversation */}
+
+                <Route
+                    path="/shared-conversation/:conversationId"
+                    element={<SharedConversation />}
+                />
+                <Route
+                    path="/test-rag"
+                    element={<TestRAG />}
+                />  
+                <Route
+                    path="/analytics-dashboard"
+                    element={<AnalyticsDashboard />}
+                />
+
                 {/* 404 */}
 
                 <Route
                     path="*"
                     element={<NotFound />}
                 />
-                <Route
-                    path="/shared-conversation/:conversationId"
-                    element={<SharedConversation />}
-                />  
 
             </Routes>
-
         </BrowserRouter>
     );
 }

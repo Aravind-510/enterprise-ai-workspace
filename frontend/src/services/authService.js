@@ -1,12 +1,19 @@
 import API from "../api/api";
-import { saveTokens, clearTokens } from "../utils/token";
 
 export const loginUser = async (data) => {
 
-    const response = await API.post("/auth/login", data);
+    const response = await API.post(
+        "/auth/login",
+        data
+    );
 
-    saveTokens(
-        response.data.access_token,
+    localStorage.setItem(
+        "access_token",
+        response.data.access_token
+    );
+
+    localStorage.setItem(
+        "refresh_token",
         response.data.refresh_token
     );
 
@@ -25,7 +32,8 @@ export const registerUser = async (data) => {
 
 export const logoutUser = () => {
 
-    clearTokens();
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("refresh_token");
 
 };
 

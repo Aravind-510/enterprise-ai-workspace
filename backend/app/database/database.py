@@ -7,3 +7,5 @@ from app.core.config import settings
 engine=create_engine(settings.DATABASE_URL)
 
 SessionLocal=sessionmaker(bind=engine)
+
+DATABASE_URL = os.getenv("DATABASE_URL")
