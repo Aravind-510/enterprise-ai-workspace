@@ -25,7 +25,8 @@ function Sidebar() {
                 <FaRobot /> AI Chat
             </NavLink>
 
-            <NavLink to="/dashboard/kb">
+            {/* Sprint 3 Knowledge Base */}
+            <NavLink to="/dashboard/documents">
                 <FaBook /> Knowledge Base
             </NavLink>
 

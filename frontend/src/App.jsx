@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import SharedConversation from "./pages/chat/SharedConversation";
 
 // Authentication Pages
 import Login from "./pages/Login";
@@ -10,12 +11,15 @@ import NotFound from "./pages/NotFound";
 
 // Dashboard Pages
 import Dashboard from "./pages/Dashboard";
-import AIChat from "./pages/AIChat";
-import KnowledgeBase from "./pages/KnowledgeBase";
+import ChatPage from "./pages/chat/ChatPage";
+import DocumentsPage from "./pages/knowledge/DocumentsPage";
 import Agents from "./pages/Agents";
 import Workflows from "./pages/Workflows";
 import Analytics from "./pages/Analytics";
 import Settings from "./pages/Settings";
+import UsageDashboard from "./pages/chat/usage/UsageDashboard";
+import TestRAG from "./pages/knowledge/TestRAG";
+import AnalyticsDashboard from "./pages/knowledge/AnalyticsDashboard";
 
 // Layout
 import DashboardLayout from "./layouts/DashboardLayout";
@@ -26,33 +30,27 @@ import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
     return (
         <BrowserRouter>
-
             <Routes>
 
-                {/* Authentication Routes */}
+                {/* Authentication */}
 
                 <Route path="/" element={<Login />} />
-
                 <Route path="/login" element={<Login />} />
-
                 <Route path="/register" element={<Register />} />
-
                 <Route
                     path="/forgot-password"
                     element={<ForgotPassword />}
                 />
-
                 <Route
                     path="/reset-password"
                     element={<ResetPassword />}
                 />
-
                 <Route
                     path="/unauthorized"
                     element={<Unauthorized />}
                 />
 
-                {/* Dashboard Layout */}
+                {/* Dashboard */}
 
                 <Route
                     path="/dashboard"
@@ -70,12 +68,19 @@ function App() {
 
                     <Route
                         path="chat"
-                        element={<AIChat />}
+                        element={<ChatPage />}
+                    />
+
+                    {/* Sprint 3 Knowledge Base */}
+
+                    <Route
+                        path="documents"
+                        element={<DocumentsPage />}
                     />
 
                     <Route
-                        path="kb"
-                        element={<KnowledgeBase />}
+                        path="usage"
+                        element={<UsageDashboard />}
                     />
 
                     <Route
@@ -100,6 +105,21 @@ function App() {
 
                 </Route>
 
+                {/* Shared Conversation */}
+
+                <Route
+                    path="/shared-conversation/:conversationId"
+                    element={<SharedConversation />}
+                />
+                <Route
+                    path="/test-rag"
+                    element={<TestRAG />}
+                />  
+                <Route
+                    path="/analytics-dashboard"
+                    element={<AnalyticsDashboard />}
+                />
+
                 {/* 404 */}
 
                 <Route
@@ -108,7 +128,6 @@ function App() {
                 />
 
             </Routes>
-
         </BrowserRouter>
     );
 }

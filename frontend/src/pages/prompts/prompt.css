@@ -1,0 +1,279 @@
+/* ==========================
+   Prompt Library
+========================== */
+
+.prompt-library {
+    padding: 30px;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+.prompt-library h1 {
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+/* ==========================
+   Toolbar
+========================== */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 250px;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.toolbar button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.toolbar button:hover {
+    background: #1d4ed8;
+}
+
+/* ==========================
+   Categories
+========================== */
+
+.prompt-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.category-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #e2e8f0;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category-btn:hover {
+    background: #cbd5e1;
+}
+
+.category-btn.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* ==========================
+   Prompt Grid
+========================== */
+
+.prompt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* ==========================
+   Prompt Card
+========================== */
+
+.prompt-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.prompt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.prompt-header h3 {
+    margin: 0;
+}
+
+.favorite-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.prompt-category {
+    display: inline-block;
+    margin: 10px 0;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.prompt-description {
+    color: #475569;
+    margin: 10px 0;
+}
+
+.prompt-preview {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    margin-top: 10px;
+}
+
+.prompt-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.edit-btn,
+.delete-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #1d4ed8;
+}
+
+.delete-btn {
+    background: #dc2626;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+/* ==========================
+   Prompt Editor
+========================== */
+
+.prompt-editor {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.prompt-editor h2 {
+    margin-bottom: 20px;
+}
+
+.prompt-editor form {
+    display: flex;
+    flex-direction: column;
+}
+
+.prompt-editor label {
+    margin: 12px 0 6px;
+    font-weight: 600;
+}
+
+.prompt-editor input,
+.prompt-editor select,
+.prompt-editor textarea {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.prompt-editor textarea {
+    resize: vertical;
+}
+
+.editor-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.save-btn {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background: #15803d;
+}
+
+.cancel-btn {
+    background: #64748b;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cancel-btn:hover {
+    background: #475569;
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media (max-width: 768px) {
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar input {
+        width: 100%;
+    }
+
+    .prompt-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .prompt-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+}
